@@ -75,8 +75,8 @@
         <div class="project-intro">
           <div class="intro-title">NFD网盘直链解析 {{ projectVersion }}</div>
           <div class="intro-desc">
-            <div>支持网盘：蓝奏云、蓝奏云优享、小飞机盘、123云盘、夸克网盘、UC网盘、iCloud、移动云空间、联想乐云、QQ闪传等 <el-link style="color:#606cf5" :href="githubRepoUrl + '?tab=readme-ov-file#%E7%BD%91%E7%9B%98%E6%94%AF%E6%8C%81%E6%83%85%E5%86%B5'" target="_blank"> &gt;&gt; </el-link></div>
-            <div>文件夹解析支持：蓝奏云、蓝奏云优享、小飞机盘、123云盘、夸克网盘、UC网盘</div>
+            <div>支持网盘：蓝奏云、蓝奏云优享、小飞机盘、123云盘、夸克网盘、UC网盘、百度网盘、迅雷云盘、iCloud、移动云空间、联想乐云、QQ闪传等 <el-link style="color:#606cf5" :href="githubRepoUrl + '?tab=readme-ov-file#%E7%BD%91%E7%9B%98%E6%94%AF%E6%8C%81%E6%83%85%E5%86%B5'" target="_blank"> &gt;&gt; </el-link></div>
+            <div>文件夹解析支持：蓝奏云、蓝奏云优享、小飞机盘、123云盘、夸克网盘、UC网盘、百度网盘、迅雷云盘</div>
           </div>
         </div>
         <div class="typo">
@@ -341,6 +341,16 @@
                     <el-option label="UC网盘 (UC)" value="UC">
                       <span>UC网盘 (UC)</span>
                       <el-tag size="small" type="danger" style="margin-left: 8px">必须</el-tag>
+                    </el-option>
+                  </el-option-group>
+                  <el-option-group label="下载需认证">
+                    <el-option label="百度网盘 (BD)" value="BD">
+                      <span>百度网盘 (BD)</span>
+                      <el-tag size="small" type="warning" style="margin-left: 8px">下载需登录</el-tag>
+                    </el-option>
+                    <el-option label="迅雷云盘 (XL)" value="XL">
+                      <span>迅雷云盘 (XL)</span>
+                      <el-tag size="small" type="warning" style="margin-left: 8px">下载需登录</el-tag>
                     </el-option>
                   </el-option-group>
                   <el-option-group label="大文件需认证">
@@ -864,6 +874,8 @@ export default {
       const url = this.link.toLowerCase()
       if (url.includes('quark.cn') || url.includes('pan.quark.cn')) return 'QK'
       if (url.includes('drive.uc.cn') || url.includes('fast.uc.cn')) return 'UC'
+      if (url.includes('pan.baidu.com') || url.includes('yun.baidu.com')) return 'BD'
+      if (url.includes('pan.xunlei.com')) return 'XL'
       if (url.includes('feijipan.com') || url.includes('feijihe.com') || url.includes('xiaofeiyang.com')) return 'FJ'
       if (url.includes('ilanzou.com') || url.includes('lanzouv.com')) return 'IZ'
       // 123网盘域名较多（如 123pan.com/123pan.cn/share.123pan.cn/123684.com/123865.com 等数字域名），使用规则匹配代替枚举
@@ -876,6 +888,8 @@ export default {
       const names = {
         'QK': '夸克网盘',
         'UC': 'UC网盘',
+        'BD': '百度网盘',
+        'XL': '迅雷云盘',
         'FJ': '小飞机网盘',
         'IZ': '蓝奏优享',
         'YE': '123云盘'
@@ -888,6 +902,8 @@ export default {
       const hints = {
         'QK': '夸克网盘必须配置 Cookie 才能解析和下载（登录后从浏览器开发者工具获取）',
         'UC': 'UC网盘必须配置 Cookie 才能解析和下载（登录后从浏览器开发者工具获取）',
+        'BD': '百度网盘浏览目录无需登录；获取下载直链需要 Cookie（至少包含 BDUSS，建议带 STOKEN）',
+        'XL': '迅雷云盘浏览目录无需登录；获取下载直链需要 AccessToken，或用自定义认证填 refresh_token:xxx',
         'FJ': '小飞机网盘大文件（>100MB）需要配置认证信息',
         'IZ': '蓝奏优享大文件需要配置认证信息',
         'YE': '123云盘部分分享（需要登录才能查看/下载）需要配置账号密码或 Authorization Token'
@@ -917,6 +933,12 @@ export default {
       
       // 根据网盘类型返回支持的认证方式
       switch (panType) {
+        case 'bd':  // 百度网盘：Cookie（BDUSS）
+          return [allAuthTypes.cookie]
+
+        case 'xl':  // 迅雷云盘：AccessToken，或自定义 refresh_token:xxx
+          return [allAuthTypes.accesstoken, allAuthTypes.custom]
+
         case 'qk':  // 夸克网盘：只支持Cookie
         case 'uc':  // UC网盘：只支持Cookie
         case 'qqwy': // QQ微云：只支持Cookie
@@ -1318,6 +1340,15 @@ export default {
             duration: 5000,
             showClose: true
           })
+        } else if (panType === 'bd' || panType === 'xl') {
+          const hasAuth = this.allAuthConfigs[panType]?.cookie || this.allAuthConfigs[panType]?.token
+          if (!hasAuth) {
+            this.$message.info({
+              message: `${panName}获取下载直链需要登录凭证，可在"配置认证"中添加；未配置时仍可浏览文件列表`,
+              duration: 4000,
+              showClose: true
+            })
+          }
         } else if (panType === 'fj' || panType === 'lz' || panType === 'iz' || panType === 'le' || panType === 'ye') {
           // 小飞机、蓝奏、优享、联想乐云、123云盘：提示大文件/需登录分享需要认证
           const hasAuth = this.allAuthConfigs[panType]?.cookie || 

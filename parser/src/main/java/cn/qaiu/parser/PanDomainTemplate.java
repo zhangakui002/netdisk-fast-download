@@ -327,6 +327,23 @@ public enum PanDomainTemplate {
             "https://www.feishu.cn/",
             FsTool.class),
 
+    // https://pan.baidu.com/s/1xxxx?pwd=abcd
+    // https://pan.baidu.com/share/init?surl=xxxx&pwd=abcd
+    // 解析目录无需登录；获取下载直链需要配置 auths.bd.cookie（含 BDUSS）
+    BD("百度网盘",
+            compile("https://(?:pan|yun)\\.baidu\\.com/(?:s/|share/init\\?surl=)(?<KEY>[\\w-]+)"
+                    + "(?:[?&#](?:[^#]*?&)?pwd=(?<PWD>\\w+))?.*"),
+            "https://pan.baidu.com/s/{shareKey}?pwd={pwd}",
+            "https://pan.baidu.com/",
+            BdTool.class),
+    // https://pan.xunlei.com/s/VOxxxx?pwd=abcd
+    // 解析目录无需登录；获取下载直链通常需要配置 auths.xl.refresh_token
+    XL("迅雷云盘",
+            compile("https://pan\\.xunlei\\.com/s/(?<KEY>[\\w-]+)(?:[?#](?:[^#]*?&)?pwd=(?<PWD>\\w+))?.*"),
+            "https://pan.xunlei.com/s/{shareKey}?pwd={pwd}",
+            "https://pan.xunlei.com/",
+            XlTool.class),
+
     // =====================音乐类解析 分享链接标志->MxxS (单歌曲/普通音质)==========================
     // http://163cn.tv/xxx
     MNES("网易云音乐分享",
