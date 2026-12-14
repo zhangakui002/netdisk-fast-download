@@ -24,7 +24,7 @@ QQ交流群：1017480890
 
 
 > 本平台所有音乐解析工具不再维护，请移步[Sonder播放器](https://sodecode.qaiu.top)  
-> 需要百度、迅雷的完整支持请使用[专业版](https://189.qaiu.top)。夸克网盘、UC网盘已包含在开源版。
+> 百度网盘、迅雷云盘、夸克网盘、UC网盘已包含在本仓库（下载直链需本地配置账号凭证，见下方说明）。
 
 ## 介绍
 > netdisk-fast-download网盘直链解析可以把云盘分享链接转为直链，可广泛应用于各类下载站，资源站，个人博客，图床，APP下载更新，视频点播等领域。支持市面各大主流云盘的文件分享以及文件夹分享链接，已支持蓝奏云/蓝奏云优享/移动云云空间/小飞机盘/亿方云/123云盘/夸克网盘/UC网盘/永硕E盘/Cloudreve等，支持加密分享，以及部分网盘文件夹分享。
@@ -85,6 +85,8 @@ wget -O v01 "https://lz.qaiu.top/parser?url=https%3A%2F%2Fwww.ecpan.cn%2Fweb%2F%
 - [文叔叔-ws](https://www.wenshushu.cn/)
 - [夸克网盘-qk](https://pan.quark.cn/)
 - [UC网盘-uc](https://fast.uc.cn/)
+- [百度网盘-bd](https://pan.baidu.com/) 支持 `/s/1xxx?pwd=` 与 `share/init?surl=` 链接、提取码、文件夹浏览（匿名）；取下载直链需配置 `auths.bd.cookie`（含 BDUSS），返回的 PCS 直链需带 `User-Agent: netdisk` 下载
+- [迅雷云盘-xl](https://pan.xunlei.com/) 支持 `/s/xxx?pwd=` 链接、提取码、文件夹浏览（匿名）；取下载直链一般需配置 `auths.xl.refresh_token`（或 `auths.xl.token`）
 - [联想乐云-le](https://lecloud.lenovo.com/)
 - [QQ邮箱云盘-qqw](https://mail.qq.com/)
 - [QQ闪传-qqsc](https://nutty.qq.com/nutty/ssr/26797.html)
@@ -106,8 +108,6 @@ wget -O v01 "https://lz.qaiu.top/parser?url=https%3A%2F%2Fwww.ecpan.cn%2Fweb%2F%
 - Dropbox-pdp
 - iCloud-pic
 ### 专业版提供
-- 百度网盘开放平台-bd
-- 迅雷云盘开放平台-xl
 - [光鸭云盘开放平台-gy](https://www.guangyapan.com)
 - [移动云盘-p139](https://yun.139.com/)
 - [联通云盘-pwo](https://pan.wo.cn/)

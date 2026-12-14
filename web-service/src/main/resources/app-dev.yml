@@ -156,3 +156,15 @@ auths:
   # ct:
   #   refresh_token:
   #   token:
+  # 百度网盘：浏览分享目录不用登录；取下载直链必须登录。
+  # 浏览器登录 pan.baidu.com，F12 → Application → Cookies，复制 BDUSS（建议连同 STOKEN）。
+  # 返回给下载器的只有 302 后的 PCS 直链和 netdisk UA，不会带出这里的 Cookie。
+  # bd:
+  #   cookie: BDUSS=xxx; STOKEN=xxx
+  # 迅雷云盘：浏览分享目录不用登录；取下载直链一般要登录。
+  # 浏览器登录 pan.xunlei.com，F12 → Application → Local Storage，找含 refresh_token 的条目（通常名为 credentials_Xqp0kJBXWhwaTpB6）。
+  # refresh_token 换新后会轮换，进程内会记住新值；长期不用重启后若失效，请重新复制。
+  # refresh_token 会自动换 access_token；也可直接填 token（access_token，不带 Bearer，约 12 小时过期）。
+  # xl:
+  #   refresh_token:
+  #   token:
